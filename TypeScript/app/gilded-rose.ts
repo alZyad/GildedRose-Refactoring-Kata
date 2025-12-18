@@ -50,7 +50,8 @@ export class GildedRose {
             decreaseQuality(this.items[i]);
           }
         }
-      } else {
+      }
+      if (isAgedBrieOrBackstagePass) {
         if (isLessThanFiftyQuality(this.items[i].quality)) {
           increaseQuality(this.items[i]);
           if (isBackstagePass(this.items[i].name)) {
