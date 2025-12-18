@@ -83,10 +83,12 @@ export class GildedRose {
           ) {
             decreaseQuality(this.items[i]);
           }
-
-          if (isBackstagePass(this.items[i].name)) {
-            this.items[i].quality = 0;
-          }
+        }
+        if (
+          !isAgedBrie(this.items[i].name) &&
+          isBackstagePass(this.items[i].name)
+        ) {
+          this.items[i].quality = 0;
         }
 
         if (
