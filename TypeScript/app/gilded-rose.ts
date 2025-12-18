@@ -42,18 +42,18 @@ export class GildedRose {
 
   updateQuality() {
     for (let i = 0; i < this.items.length; i++) {
-      const isAgedBrieOrBackstagePass =
-        isAgedBrie(this.items[i].name) || isBackstagePass(this.items[i].name);
-
-      const shouldDecreaseQualityCondition1 =
-        !isAgedBrieOrBackstagePass &&
+      if (
+        !isAgedBrie(this.items[i].name) &&
+        !isBackstagePass(this.items[i].name) &&
         isPositiveQuality(this.items[i].quality) &&
-        !isSulfuras(this.items[i].name);
-
-      if (shouldDecreaseQualityCondition1) decreaseQuality(this.items[i]);
+        !isSulfuras(this.items[i].name)
+      ) {
+        decreaseQuality(this.items[i]);
+      }
 
       if (
-        isAgedBrieOrBackstagePass &&
+        (isAgedBrie(this.items[i].name) ||
+          isBackstagePass(this.items[i].name)) &&
         isLessThanFiftyQuality(this.items[i].quality)
       ) {
         increaseQuality(this.items[i]);
