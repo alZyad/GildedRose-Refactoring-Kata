@@ -11,6 +11,7 @@ export class Item {
 }
 
 const isAgedBrie = (name: string) => name === "Aged Brie";
+const isSulfuras = (name: string) => name === "Sulfuras, Hand of Ragnaros";
 
 export class GildedRose {
   items: Array<Item>;
@@ -26,7 +27,7 @@ export class GildedRose {
         this.items[i].name != "Backstage passes to a TAFKAL80ETC concert"
       ) {
         if (this.items[i].quality > 0) {
-          if (this.items[i].name != "Sulfuras, Hand of Ragnaros") {
+          if (!isSulfuras(this.items[i].name)) {
             this.items[i].quality = this.items[i].quality - 1;
           }
         }
@@ -49,7 +50,7 @@ export class GildedRose {
           }
         }
       }
-      if (this.items[i].name != "Sulfuras, Hand of Ragnaros") {
+      if (!isSulfuras(this.items[i].name)) {
         this.items[i].sellIn = this.items[i].sellIn - 1;
       }
       if (this.items[i].sellIn < 0) {
@@ -58,7 +59,7 @@ export class GildedRose {
             this.items[i].name != "Backstage passes to a TAFKAL80ETC concert"
           ) {
             if (this.items[i].quality > 0) {
-              if (this.items[i].name != "Sulfuras, Hand of Ragnaros") {
+              if (!isSulfuras(this.items[i].name)) {
                 this.items[i].quality = this.items[i].quality - 1;
               }
             }
