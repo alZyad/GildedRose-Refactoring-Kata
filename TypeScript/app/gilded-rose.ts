@@ -57,16 +57,18 @@ export class GildedRose {
           increaseQuality(this.items[i]);
 
           if (isBackstagePass(this.items[i].name)) {
-            if (!isHighSellIn(this.items[i].sellIn)) {
-              if (isLessThanFiftyQuality(this.items[i].quality)) {
-                increaseQuality(this.items[i]);
-              }
+            if (
+              !isHighSellIn(this.items[i].sellIn) &&
+              isLessThanFiftyQuality(this.items[i].quality)
+            ) {
+              increaseQuality(this.items[i]);
             }
 
-            if (isLowSellIn(this.items[i].sellIn)) {
-              if (isLessThanFiftyQuality(this.items[i].quality)) {
-                increaseQuality(this.items[i]);
-              }
+            if (
+              isLowSellIn(this.items[i].sellIn) &&
+              isLessThanFiftyQuality(this.items[i].quality)
+            ) {
+              increaseQuality(this.items[i]);
             }
           }
         }
