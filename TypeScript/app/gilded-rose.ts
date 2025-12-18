@@ -26,7 +26,7 @@ const decreaseQuality = (item: Item) => {
   item.quality = item.quality - 1;
 };
 
-const isHighSellIn = (sellIn: number) => sellIn > 10;
+const isMediumSellIn = (sellIn: number) => sellIn < 11 && sellIn > 5;
 const isLowSellIn = (sellIn: number) => sellIn < 6;
 const isNegativeSellIn = (sellIn: number) => sellIn < 0;
 const decreaseSellIn = (item: Item) => {
@@ -60,11 +60,12 @@ export class GildedRose {
             isBackstagePass(this.items[i].name) &&
             isLessThanFiftyQuality(this.items[i].quality)
           ) {
-            if (!isHighSellIn(this.items[i].sellIn)) {
+            if (isMediumSellIn(this.items[i].sellIn)) {
               increaseQuality(this.items[i]);
             }
 
             if (isLowSellIn(this.items[i].sellIn)) {
+              increaseQuality(this.items[i]);
               increaseQuality(this.items[i]);
             }
           }
