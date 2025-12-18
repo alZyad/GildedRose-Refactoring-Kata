@@ -18,6 +18,14 @@ const isBackstagePass = (name: string) =>
 const isPositiveQuality = (quality: number) => quality > 0;
 const isLessThanFiftyQuality = (quality: number) => quality < 50;
 
+const increaseQuality = (item: Item) => {
+  item.quality = item.quality + 1;
+};
+
+const decreaseQuality = (item: Item) => {
+  item.quality = item.quality - 1;
+};
+
 export class GildedRose {
   items: Array<Item>;
 
@@ -33,21 +41,21 @@ export class GildedRose {
       ) {
         if (isPositiveQuality(this.items[i].quality)) {
           if (!isSulfuras(this.items[i].name)) {
-            this.items[i].quality = this.items[i].quality - 1;
+            decreaseQuality(this.items[i]);
           }
         }
       } else {
         if (isLessThanFiftyQuality(this.items[i].quality)) {
-          this.items[i].quality = this.items[i].quality + 1;
+          increaseQuality(this.items[i]);
           if (isBackstagePass(this.items[i].name)) {
             if (this.items[i].sellIn < 11) {
               if (isLessThanFiftyQuality(this.items[i].quality)) {
-                this.items[i].quality = this.items[i].quality + 1;
+                increaseQuality(this.items[i]);
               }
             }
             if (this.items[i].sellIn < 6) {
               if (isLessThanFiftyQuality(this.items[i].quality)) {
-                this.items[i].quality = this.items[i].quality + 1;
+                increaseQuality(this.items[i]);
               }
             }
           }
@@ -61,7 +69,7 @@ export class GildedRose {
           if (!isBackstagePass(this.items[i].name)) {
             if (isPositiveQuality(this.items[i].quality)) {
               if (!isSulfuras(this.items[i].name)) {
-                this.items[i].quality = this.items[i].quality - 1;
+                decreaseQuality(this.items[i]);
               }
             }
           } else {
@@ -70,7 +78,7 @@ export class GildedRose {
           }
         } else {
           if (isLessThanFiftyQuality(this.items[i].quality)) {
-            this.items[i].quality = this.items[i].quality + 1;
+            increaseQuality(this.items[i]);
           }
         }
       }
