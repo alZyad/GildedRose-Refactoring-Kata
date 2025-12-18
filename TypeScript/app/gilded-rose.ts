@@ -74,6 +74,21 @@ export class GildedRose {
         }
       }
 
+      if (item.isBackstagePass()) {
+        if (item.isLessThanFiftyQuality()) item.increaseQuality();
+        if (item.isLessThanFiftyQuality() && item.isMediumSellIn()) {
+          item.increaseQuality();
+        }
+        if (item.isLessThanFiftyQuality() && item.isLowSellIn()) {
+          item.increaseQuality();
+          item.increaseQuality();
+        }
+        item.decreaseSellIn();
+        if (item.isNegativeSellIn()) {
+          item.quality = 0;
+        }
+      }
+
       if (
         !item.isAgedBrie() &&
         !item.isBackstagePass() &&
@@ -83,28 +98,7 @@ export class GildedRose {
         item.decreaseQuality();
       }
 
-      if (item.isBackstagePass() && item.isLessThanFiftyQuality()) {
-        item.increaseQuality();
-      }
-
-      if (
-        item.isBackstagePass() &&
-        item.isLessThanFiftyQuality() &&
-        item.isMediumSellIn()
-      ) {
-        item.increaseQuality();
-      }
-
-      if (
-        item.isBackstagePass() &&
-        item.isLessThanFiftyQuality() &&
-        item.isLowSellIn()
-      ) {
-        item.increaseQuality();
-        item.increaseQuality();
-      }
-
-      if (!item.isSulfuras() && !item.isAgedBrie()) {
+      if (!item.isSulfuras() && !item.isAgedBrie() && !item.isBackstagePass()) {
         item.decreaseSellIn();
       }
 
@@ -116,14 +110,6 @@ export class GildedRose {
         !item.isSulfuras()
       ) {
         item.decreaseQuality();
-      }
-
-      if (
-        item.isNegativeSellIn() &&
-        !item.isAgedBrie() &&
-        item.isBackstagePass()
-      ) {
-        item.quality = 0;
       }
     }
 
