@@ -54,6 +54,72 @@ export class Item {
   }
 }
 
+interface qualityStrategyBase {
+  updateQuality(item: Item): void;
+}
+
+class SulfurasQualityStrategy implements qualityStrategyBase {
+  updateQuality(item: Item): void {}
+}
+
+class AgedBrieQualityStrategy implements qualityStrategyBase {
+  updateQuality(item: Item): void {
+    if (item.isLessThanFiftyQuality()) item.increaseQuality();
+    item.decreaseSellIn();
+    if (item.isNegativeSellIn() && item.isLessThanFiftyQuality()) {
+      item.increaseQuality();
+    }
+  }
+}
+
+class BackstagePassQualityStrategy implements qualityStrategyBase {
+  updateQuality(item: Item): void {
+    if (item.isLessThanFiftyQuality()) item.increaseQuality();
+    if (item.isLessThanFiftyQuality() && item.isMediumSellIn()) {
+      item.increaseQuality();
+    }
+    if (item.isLessThanFiftyQuality() && item.isLowSellIn()) {
+      item.increaseQuality();
+      item.increaseQuality();
+    }
+    item.decreaseSellIn();
+    if (item.isNegativeSellIn()) {
+      item.quality = 0;
+    }
+  }
+}
+
+class UnknownItemQualityStrategy implements qualityStrategyBase {
+  updateQuality(item: Item): void {
+    if (item.isPositiveQuality()) item.decreaseQuality();
+    item.decreaseSellIn();
+    if (item.isNegativeSellIn() && item.isPositiveQuality()) {
+      item.decreaseQuality();
+    }
+  }
+}
+
+class qualityStrategyFactory {
+  updateQuality: (item: Item) => void;
+
+  constructor(item: Item) {
+    switch (item.name) {
+      case "Aged Brie":
+        this.updateQuality = new AgedBrieQualityStrategy().updateQuality;
+        break;
+      case "Sulfuras, Hand of Ragnaros":
+        this.updateQuality = new SulfurasQualityStrategy().updateQuality;
+        break;
+      case "Backstage passes to a TAFKAL80ETC concert":
+        this.updateQuality = new BackstagePassQualityStrategy().updateQuality;
+        break;
+      default:
+        this.updateQuality = new UnknownItemQualityStrategy().updateQuality;
+        break;
+    }
+  }
+}
+
 export class GildedRose {
   items: Array<Item>;
 
@@ -63,41 +129,8 @@ export class GildedRose {
 
   updateQuality() {
     for (let i = 0; i < this.items.length; i++) {
-      const item = this.items[i];
-      if (item.isSulfuras()) continue;
-
-      if (item.isAgedBrie()) {
-        if (item.isLessThanFiftyQuality()) item.increaseQuality();
-        item.decreaseSellIn();
-        if (item.isNegativeSellIn() && item.isLessThanFiftyQuality()) {
-          item.increaseQuality();
-        }
-      }
-
-      if (item.isBackstagePass()) {
-        if (item.isLessThanFiftyQuality()) item.increaseQuality();
-        if (item.isLessThanFiftyQuality() && item.isMediumSellIn()) {
-          item.increaseQuality();
-        }
-        if (item.isLessThanFiftyQuality() && item.isLowSellIn()) {
-          item.increaseQuality();
-          item.increaseQuality();
-        }
-        item.decreaseSellIn();
-        if (item.isNegativeSellIn()) {
-          item.quality = 0;
-        }
-      }
-
-      const unknownItem =
-        !item.isAgedBrie() && !item.isBackstagePass() && !item.isSulfuras();
-      if (unknownItem) {
-        if (item.isPositiveQuality()) item.decreaseQuality();
-        item.decreaseSellIn();
-        if (item.isNegativeSellIn() && item.isPositiveQuality()) {
-          item.decreaseQuality();
-        }
-      }
+      const strategy = new qualityStrategyFactory(this.items[i]);
+      strategy.updateQuality(this.items[i]);
     }
 
     return this.items;
