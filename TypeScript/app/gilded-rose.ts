@@ -70,6 +70,7 @@ export class GildedRose {
           }
         }
       }
+
       if (!isSulfuras(this.items[i].name)) {
         decreaseSellIn(this.items[i]);
       }
@@ -83,6 +84,7 @@ export class GildedRose {
       ) {
         decreaseQuality(this.items[i]);
       }
+
       if (
         isNegativeSellIn(this.items[i].sellIn) &&
         !isAgedBrie(this.items[i].name) &&
