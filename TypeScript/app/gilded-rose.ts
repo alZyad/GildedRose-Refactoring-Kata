@@ -66,6 +66,14 @@ export class GildedRose {
       const item = this.items[i];
       if (item.isSulfuras()) continue;
 
+      if (item.isAgedBrie()) {
+        if (item.isLessThanFiftyQuality()) item.increaseQuality();
+        item.decreaseSellIn();
+        if (item.isNegativeSellIn() && item.isLessThanFiftyQuality()) {
+          item.increaseQuality();
+        }
+      }
+
       if (
         !item.isAgedBrie() &&
         !item.isBackstagePass() &&
@@ -75,10 +83,7 @@ export class GildedRose {
         item.decreaseQuality();
       }
 
-      if (
-        (item.isAgedBrie() || item.isBackstagePass()) &&
-        item.isLessThanFiftyQuality()
-      ) {
+      if (item.isBackstagePass() && item.isLessThanFiftyQuality()) {
         item.increaseQuality();
       }
 
@@ -99,7 +104,7 @@ export class GildedRose {
         item.increaseQuality();
       }
 
-      if (!item.isSulfuras()) {
+      if (!item.isSulfuras() && !item.isAgedBrie()) {
         item.decreaseSellIn();
       }
 
@@ -119,14 +124,6 @@ export class GildedRose {
         item.isBackstagePass()
       ) {
         item.quality = 0;
-      }
-
-      if (
-        item.isNegativeSellIn() &&
-        item.isAgedBrie() &&
-        item.isLessThanFiftyQuality()
-      ) {
-        item.increaseQuality();
       }
     }
 
