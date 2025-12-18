@@ -74,28 +74,29 @@ export class GildedRose {
         decreaseSellIn(this.items[i]);
       }
 
-      if (isNegativeSellIn(this.items[i].sellIn)) {
-        if (
-          !isAgedBrie(this.items[i].name) &&
-          !isBackstagePass(this.items[i].name) &&
-          isPositiveQuality(this.items[i].quality) &&
-          !isSulfuras(this.items[i].name)
-        ) {
-          decreaseQuality(this.items[i]);
-        }
-        if (
-          !isAgedBrie(this.items[i].name) &&
-          isBackstagePass(this.items[i].name)
-        ) {
-          this.items[i].quality = 0;
-        }
+      if (
+        isNegativeSellIn(this.items[i].sellIn) &&
+        !isAgedBrie(this.items[i].name) &&
+        !isBackstagePass(this.items[i].name) &&
+        isPositiveQuality(this.items[i].quality) &&
+        !isSulfuras(this.items[i].name)
+      ) {
+        decreaseQuality(this.items[i]);
+      }
+      if (
+        isNegativeSellIn(this.items[i].sellIn) &&
+        !isAgedBrie(this.items[i].name) &&
+        isBackstagePass(this.items[i].name)
+      ) {
+        this.items[i].quality = 0;
+      }
 
-        if (
-          isAgedBrie(this.items[i].name) &&
-          isLessThanFiftyQuality(this.items[i].quality)
-        ) {
-          increaseQuality(this.items[i]);
-        }
+      if (
+        isNegativeSellIn(this.items[i].sellIn) &&
+        isAgedBrie(this.items[i].name) &&
+        isLessThanFiftyQuality(this.items[i].quality)
+      ) {
+        increaseQuality(this.items[i]);
       }
     }
 
