@@ -10,6 +10,8 @@ export class Item {
   }
 }
 
+const isAgedBrie = (name: string) => name === "Aged Brie";
+
 export class GildedRose {
   items: Array<Item>;
 
@@ -20,7 +22,7 @@ export class GildedRose {
   updateQuality() {
     for (let i = 0; i < this.items.length; i++) {
       if (
-        this.items[i].name != "Aged Brie" &&
+        !isAgedBrie(this.items[i].name) &&
         this.items[i].name != "Backstage passes to a TAFKAL80ETC concert"
       ) {
         if (this.items[i].quality > 0) {
@@ -51,7 +53,7 @@ export class GildedRose {
         this.items[i].sellIn = this.items[i].sellIn - 1;
       }
       if (this.items[i].sellIn < 0) {
-        if (this.items[i].name != "Aged Brie") {
+        if (!isAgedBrie(this.items[i].name)) {
           if (
             this.items[i].name != "Backstage passes to a TAFKAL80ETC concert"
           ) {
