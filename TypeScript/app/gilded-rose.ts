@@ -26,6 +26,13 @@ const decreaseQuality = (item: Item) => {
   item.quality = item.quality - 1;
 };
 
+const isHighSellIn = (sellIn: number) => sellIn > 10;
+const isLowSellIn = (sellIn: number) => sellIn < 6;
+const isNegativeSellIn = (sellIn: number) => sellIn < 0;
+const decreaseSellIn = (item: Item) => {
+  item.sellIn = item.sellIn - 1;
+};
+
 export class GildedRose {
   items: Array<Item>;
 
@@ -48,12 +55,12 @@ export class GildedRose {
         if (isLessThanFiftyQuality(this.items[i].quality)) {
           increaseQuality(this.items[i]);
           if (isBackstagePass(this.items[i].name)) {
-            if (this.items[i].sellIn < 11) {
+            if (!isHighSellIn(this.items[i].sellIn)) {
               if (isLessThanFiftyQuality(this.items[i].quality)) {
                 increaseQuality(this.items[i]);
               }
             }
-            if (this.items[i].sellIn < 6) {
+            if (isLowSellIn(this.items[i].sellIn)) {
               if (isLessThanFiftyQuality(this.items[i].quality)) {
                 increaseQuality(this.items[i]);
               }
@@ -62,9 +69,9 @@ export class GildedRose {
         }
       }
       if (!isSulfuras(this.items[i].name)) {
-        this.items[i].sellIn = this.items[i].sellIn - 1;
+        decreaseSellIn(this.items[i]);
       }
-      if (this.items[i].sellIn < 0) {
+      if (isNegativeSellIn(this.items[i].sellIn)) {
         if (!isAgedBrie(this.items[i].name)) {
           if (!isBackstagePass(this.items[i].name)) {
             if (isPositiveQuality(this.items[i].quality)) {
