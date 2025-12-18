@@ -60,7 +60,6 @@ export class GildedRose {
       }
 
       if (
-        isAgedBrieOrBackstagePass &&
         isBackstagePass(this.items[i].name) &&
         isLessThanFiftyQuality(this.items[i].quality) &&
         isMediumSellIn(this.items[i].sellIn)
@@ -69,7 +68,6 @@ export class GildedRose {
       }
 
       if (
-        isAgedBrieOrBackstagePass &&
         isBackstagePass(this.items[i].name) &&
         isLessThanFiftyQuality(this.items[i].quality) &&
         isLowSellIn(this.items[i].sellIn)
