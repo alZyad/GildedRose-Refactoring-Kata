@@ -52,27 +52,30 @@ export class GildedRose {
 
       if (shouldDecreaseQualityCondition1) decreaseQuality(this.items[i]);
 
-      if (isAgedBrieOrBackstagePass) {
-        if (isLessThanFiftyQuality(this.items[i].quality)) {
-          increaseQuality(this.items[i]);
-        }
+      if (
+        isAgedBrieOrBackstagePass &&
+        isLessThanFiftyQuality(this.items[i].quality)
+      ) {
+        increaseQuality(this.items[i]);
+      }
 
-        if (
-          isBackstagePass(this.items[i].name) &&
-          isLessThanFiftyQuality(this.items[i].quality) &&
-          isMediumSellIn(this.items[i].sellIn)
-        ) {
-          increaseQuality(this.items[i]);
-        }
+      if (
+        isAgedBrieOrBackstagePass &&
+        isBackstagePass(this.items[i].name) &&
+        isLessThanFiftyQuality(this.items[i].quality) &&
+        isMediumSellIn(this.items[i].sellIn)
+      ) {
+        increaseQuality(this.items[i]);
+      }
 
-        if (
-          isBackstagePass(this.items[i].name) &&
-          isLessThanFiftyQuality(this.items[i].quality) &&
-          isLowSellIn(this.items[i].sellIn)
-        ) {
-          increaseQuality(this.items[i]);
-          increaseQuality(this.items[i]);
-        }
+      if (
+        isAgedBrieOrBackstagePass &&
+        isBackstagePass(this.items[i].name) &&
+        isLessThanFiftyQuality(this.items[i].quality) &&
+        isLowSellIn(this.items[i].sellIn)
+      ) {
+        increaseQuality(this.items[i]);
+        increaseQuality(this.items[i]);
       }
 
       if (!isSulfuras(this.items[i].name)) {
