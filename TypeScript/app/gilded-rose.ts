@@ -63,67 +63,68 @@ export class GildedRose {
 
   updateQuality() {
     for (let i = 0; i < this.items.length; i++) {
+      const item = this.items[i];
       if (
-        !this.items[i].isAgedBrie() &&
-        !this.items[i].isBackstagePass() &&
-        this.items[i].isPositiveQuality() &&
-        !this.items[i].isSulfuras()
+        !item.isAgedBrie() &&
+        !item.isBackstagePass() &&
+        item.isPositiveQuality() &&
+        !item.isSulfuras()
       ) {
-        this.items[i].decreaseQuality();
+        item.decreaseQuality();
       }
 
       if (
-        (this.items[i].isAgedBrie() || this.items[i].isBackstagePass()) &&
-        this.items[i].isLessThanFiftyQuality()
+        (item.isAgedBrie() || item.isBackstagePass()) &&
+        item.isLessThanFiftyQuality()
       ) {
-        this.items[i].increaseQuality();
+        item.increaseQuality();
       }
 
       if (
-        this.items[i].isBackstagePass() &&
-        this.items[i].isLessThanFiftyQuality() &&
-        this.items[i].isMediumSellIn()
+        item.isBackstagePass() &&
+        item.isLessThanFiftyQuality() &&
+        item.isMediumSellIn()
       ) {
-        this.items[i].increaseQuality();
+        item.increaseQuality();
       }
 
       if (
-        this.items[i].isBackstagePass() &&
-        this.items[i].isLessThanFiftyQuality() &&
-        this.items[i].isLowSellIn()
+        item.isBackstagePass() &&
+        item.isLessThanFiftyQuality() &&
+        item.isLowSellIn()
       ) {
-        this.items[i].increaseQuality();
-        this.items[i].increaseQuality();
+        item.increaseQuality();
+        item.increaseQuality();
       }
 
-      if (!this.items[i].isSulfuras()) {
-        this.items[i].decreaseSellIn();
-      }
-
-      if (
-        this.items[i].isNegativeSellIn() &&
-        !this.items[i].isAgedBrie() &&
-        !this.items[i].isBackstagePass() &&
-        this.items[i].isPositiveQuality() &&
-        !this.items[i].isSulfuras()
-      ) {
-        this.items[i].decreaseQuality();
+      if (!item.isSulfuras()) {
+        item.decreaseSellIn();
       }
 
       if (
-        this.items[i].isNegativeSellIn() &&
-        !this.items[i].isAgedBrie() &&
-        this.items[i].isBackstagePass()
+        item.isNegativeSellIn() &&
+        !item.isAgedBrie() &&
+        !item.isBackstagePass() &&
+        item.isPositiveQuality() &&
+        !item.isSulfuras()
       ) {
-        this.items[i].quality = 0;
+        item.decreaseQuality();
       }
 
       if (
-        this.items[i].isNegativeSellIn() &&
-        this.items[i].isAgedBrie() &&
-        this.items[i].isLessThanFiftyQuality()
+        item.isNegativeSellIn() &&
+        !item.isAgedBrie() &&
+        item.isBackstagePass()
       ) {
-        this.items[i].increaseQuality();
+        item.quality = 0;
+      }
+
+      if (
+        item.isNegativeSellIn() &&
+        item.isAgedBrie() &&
+        item.isLessThanFiftyQuality()
+      ) {
+        item.increaseQuality();
       }
     }
 
