@@ -8,30 +8,51 @@ export class Item {
     this.sellIn = sellIn;
     this.quality = quality;
   }
+
+  isAgedBrie(): boolean {
+    return this.name === "Aged Brie";
+  }
+
+  isSulfuras(): boolean {
+    return this.name === "Sulfuras, Hand of Ragnaros";
+  }
+
+  isBackstagePass(): boolean {
+    return this.name === "Backstage passes to a TAFKAL80ETC concert";
+  }
+
+  isPositiveQuality(): boolean {
+    return this.quality > 0;
+  }
+
+  isLessThanFiftyQuality(): boolean {
+    return this.quality < 50;
+  }
+
+  increaseQuality(): void {
+    this.quality = this.quality + 1;
+  }
+
+  decreaseQuality(): void {
+    this.quality = this.quality - 1;
+  }
+
+  isMediumSellIn(): boolean {
+    return this.sellIn < 11 && this.sellIn > 5;
+  }
+
+  isLowSellIn(): boolean {
+    return this.sellIn < 6;
+  }
+
+  isNegativeSellIn(): boolean {
+    return this.sellIn < 0;
+  }
+
+  decreaseSellIn(): void {
+    this.sellIn = this.sellIn - 1;
+  }
 }
-
-const isAgedBrie = (name: string) => name === "Aged Brie";
-const isSulfuras = (name: string) => name === "Sulfuras, Hand of Ragnaros";
-const isBackstagePass = (name: string) =>
-  name === "Backstage passes to a TAFKAL80ETC concert";
-
-const isPositiveQuality = (quality: number) => quality > 0;
-const isLessThanFiftyQuality = (quality: number) => quality < 50;
-
-const increaseQuality = (item: Item) => {
-  item.quality = item.quality + 1;
-};
-
-const decreaseQuality = (item: Item) => {
-  item.quality = item.quality - 1;
-};
-
-const isMediumSellIn = (sellIn: number) => sellIn < 11 && sellIn > 5;
-const isLowSellIn = (sellIn: number) => sellIn < 6;
-const isNegativeSellIn = (sellIn: number) => sellIn < 0;
-const decreaseSellIn = (item: Item) => {
-  item.sellIn = item.sellIn - 1;
-};
 
 export class GildedRose {
   items: Array<Item>;
@@ -43,67 +64,66 @@ export class GildedRose {
   updateQuality() {
     for (let i = 0; i < this.items.length; i++) {
       if (
-        !isAgedBrie(this.items[i].name) &&
-        !isBackstagePass(this.items[i].name) &&
-        isPositiveQuality(this.items[i].quality) &&
-        !isSulfuras(this.items[i].name)
+        !this.items[i].isAgedBrie() &&
+        !this.items[i].isBackstagePass() &&
+        this.items[i].isPositiveQuality() &&
+        !this.items[i].isSulfuras()
       ) {
-        decreaseQuality(this.items[i]);
+        this.items[i].decreaseQuality();
       }
 
       if (
-        (isAgedBrie(this.items[i].name) ||
-          isBackstagePass(this.items[i].name)) &&
-        isLessThanFiftyQuality(this.items[i].quality)
+        (this.items[i].isAgedBrie() || this.items[i].isBackstagePass()) &&
+        this.items[i].isLessThanFiftyQuality()
       ) {
-        increaseQuality(this.items[i]);
+        this.items[i].increaseQuality();
       }
 
       if (
-        isBackstagePass(this.items[i].name) &&
-        isLessThanFiftyQuality(this.items[i].quality) &&
-        isMediumSellIn(this.items[i].sellIn)
+        this.items[i].isBackstagePass() &&
+        this.items[i].isLessThanFiftyQuality() &&
+        this.items[i].isMediumSellIn()
       ) {
-        increaseQuality(this.items[i]);
+        this.items[i].increaseQuality();
       }
 
       if (
-        isBackstagePass(this.items[i].name) &&
-        isLessThanFiftyQuality(this.items[i].quality) &&
-        isLowSellIn(this.items[i].sellIn)
+        this.items[i].isBackstagePass() &&
+        this.items[i].isLessThanFiftyQuality() &&
+        this.items[i].isLowSellIn()
       ) {
-        increaseQuality(this.items[i]);
-        increaseQuality(this.items[i]);
+        this.items[i].increaseQuality();
+        this.items[i].increaseQuality();
       }
 
-      if (!isSulfuras(this.items[i].name)) {
-        decreaseSellIn(this.items[i]);
+      if (!this.items[i].isSulfuras()) {
+        this.items[i].decreaseSellIn();
       }
 
       if (
-        isNegativeSellIn(this.items[i].sellIn) &&
-        !isAgedBrie(this.items[i].name) &&
-        !isBackstagePass(this.items[i].name) &&
-        isPositiveQuality(this.items[i].quality) &&
-        !isSulfuras(this.items[i].name)
+        this.items[i].isNegativeSellIn() &&
+        !this.items[i].isAgedBrie() &&
+        !this.items[i].isBackstagePass() &&
+        this.items[i].isPositiveQuality() &&
+        !this.items[i].isSulfuras()
       ) {
-        decreaseQuality(this.items[i]);
+        this.items[i].decreaseQuality();
       }
 
       if (
-        isNegativeSellIn(this.items[i].sellIn) &&
-        !isAgedBrie(this.items[i].name) &&
-        isBackstagePass(this.items[i].name)
+        this.items[i].isNegativeSellIn() &&
+        !this.items[i].isAgedBrie() &&
+        this.items[i].isBackstagePass()
       ) {
         this.items[i].quality = 0;
       }
 
       if (
-        isNegativeSellIn(this.items[i].sellIn) &&
-        isAgedBrie(this.items[i].name) &&
-        isLessThanFiftyQuality(this.items[i].quality)
+        this.items[i].isNegativeSellIn() &&
+        this.items[i].isAgedBrie() &&
+        this.items[i].isLessThanFiftyQuality()
       ) {
-        increaseQuality(this.items[i]);
+        this.items[i].increaseQuality();
       }
     }
 
