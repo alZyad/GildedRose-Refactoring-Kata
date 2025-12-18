@@ -89,27 +89,14 @@ export class GildedRose {
         }
       }
 
-      if (
-        !item.isAgedBrie() &&
-        !item.isBackstagePass() &&
-        item.isPositiveQuality() &&
-        !item.isSulfuras()
-      ) {
-        item.decreaseQuality();
-      }
-
-      if (!item.isSulfuras() && !item.isAgedBrie() && !item.isBackstagePass()) {
+      const unknownItem =
+        !item.isAgedBrie() && !item.isBackstagePass() && !item.isSulfuras();
+      if (unknownItem) {
+        if (item.isPositiveQuality()) item.decreaseQuality();
         item.decreaseSellIn();
-      }
-
-      if (
-        item.isNegativeSellIn() &&
-        !item.isAgedBrie() &&
-        !item.isBackstagePass() &&
-        item.isPositiveQuality() &&
-        !item.isSulfuras()
-      ) {
-        item.decreaseQuality();
+        if (item.isNegativeSellIn() && item.isPositiveQuality()) {
+          item.decreaseQuality();
+        }
       }
     }
 
