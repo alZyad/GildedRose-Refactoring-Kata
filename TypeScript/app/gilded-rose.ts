@@ -73,8 +73,7 @@ export class GildedRose {
               }
             }
           } else {
-            this.items[i].quality =
-              this.items[i].quality - this.items[i].quality;
+            this.items[i].quality = 0;
           }
         } else {
           if (isLessThanFiftyQuality(this.items[i].quality)) {
